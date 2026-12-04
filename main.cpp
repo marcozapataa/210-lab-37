@@ -1,20 +1,28 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 // function prototypes
 int sum_ascii(string choice);
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
+    
+    ifstream inputFile("data.txt");
+    if (!inputFile.is_open()) {
+        cout << "File didn't open." << endl;
+        return 1;
+    }
 
-    int sum = sum_ascii("536B9DFC93AF");
-    cout << "\nSum: " << sum << endl;
+    string choice;
+    int grandTotal = 0;
+
+    while (inputFile >> choice) {
+        grandTotal += sum_ascii(choice);
+    }
+    inputFile.close();
+
+    cout << "Grand Total: " << grandTotal << endl;
 
     return 0;
 }
