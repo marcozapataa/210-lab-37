@@ -1,13 +1,17 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 // function prototypes
-int sum_ascii(string choice);
+int gen_hash_index(string choice);
 
 int main() {
     
+    map<int, list<string> > hash_table;
+
     ifstream inputFile("data.txt");
     if (!inputFile.is_open()) {
         cout << "File didn't open." << endl;
@@ -15,23 +19,37 @@ int main() {
     }
 
     string choice;
-    int grandTotal = 0;
 
     while (inputFile >> choice) {
-        grandTotal += sum_ascii(choice);
+        int hashIndex = gen_hash_index(choice);
+        hash_table[hashIndex].push_back(choice);
     }
     inputFile.close();
 
-    cout << "Grand Total: " << grandTotal << endl;
+    int count = 0;
+
+    for (const auto& entry : hash_table) {
+        cout << entry.first << ": ";
+
+        for (const auto& code : entry.second) {
+            cout << code << " ";
+        }
+        cout << endl;
+        count++;
+
+        if (count == 100) {
+            break;
+        }
+    }
 
     return 0;
 }
 
 // function definition
-int sum_ascii(string choice) {
+int gen_hash_index(string choice) {
     int sum = 0;
 
-    for (int i = 0; i < choice.length(); i++) {
+    for (size_t i = 0; i < choice.length(); i++) {
         char currentChar = choice[i];
         int asciiValue = (int) currentChar;
         sum += asciiValue;
