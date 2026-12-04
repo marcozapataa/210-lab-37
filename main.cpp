@@ -1,0 +1,40 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// function prototypes
+int sum_ascii(string choice);
+
+int main() {
+    char a = 'A';
+    cout << a << endl;
+    cout << (int) a << endl;
+    int b = 66;
+    cout << b << endl;
+    cout << (char) b << endl;
+
+    int sum = sum_ascii("536B9DFC93AF");
+    cout << "\nSum: " << sum << endl;
+
+    return 0;
+}
+
+// function definition
+int sum_ascii(string choice) {
+    int sum = 0;
+
+    for (int i = 0; i < choice.length(); i++) {
+        char currentChar = choice[i];
+        int asciiValue = (int) currentChar;
+        sum += asciiValue;
+    }
+    return sum;
+}
+
+/*
+These targets are present in the dataset and can be used for testing:
+536B9DFC93AF
+1DA9D64D02A0
+666D109AA22E
+E1D2665B21EA
+*/
