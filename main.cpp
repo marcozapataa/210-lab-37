@@ -59,6 +59,26 @@ int main() {
                 }
                 break;
             }
+            case 2: {
+                int searchKey;
+                cout << "Enter key: ";
+                cin >> searchKey;
+
+                auto it = hash_table.find(searchKey);
+
+                if (it != hash_table.end()) {
+                    cout << it->first << ": ";
+
+                    for (const auto& code : it->second) {
+                        cout << code << endl;
+                    }
+                    cout << endl;
+                } else {
+                    cout << "Key not found." << endl;
+                    cout << endl;
+                }
+                break;
+            }
         }
     } while (menuChoice != 6);
 
