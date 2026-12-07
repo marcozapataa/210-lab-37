@@ -79,6 +79,28 @@ int main() {
                 }
                 break;
             }
+            case 3: {
+                int newKey;
+                string newCode;
+
+                cout << "Enter new key: ";
+                cin >> newKey;
+
+                auto it = hash_table.find(newKey);
+
+                if (it == hash_table.end()) {
+                    cout << "Enter new string: ";
+                    cin >> newCode;
+
+                    hash_table[newKey].push_back(newCode);
+                    cout << "New key successfully added." << endl;
+                    cout << endl;
+                } else {
+                    cout << "Key already exists." << endl;
+                    cout << endl;
+                }
+                break;
+            }
         }
     } while (menuChoice != 6);
 
