@@ -118,6 +118,36 @@ int main() {
                 }
                 break;
             }
+            case 5: {
+                int oldKey;
+                int newKey;
+
+                cout << "Enter key to modify: ";
+                cin >> oldKey;
+
+                auto it = hash_table.find(oldKey);
+
+                if (it != hash_table.end()) {
+                    cout << "Enter replacement key: ";
+                    cin >> newKey;
+
+                    auto newIt = hash_table.find(newKey);
+
+                    if (newIt != hash_table.end()) {
+                        cout << "Key already exists." << endl;
+                        cout << endl;
+                    }else {
+                        hash_table[newKey] = it->second;
+                        hash_table.erase(it);
+                        cout << "Key successfully modified." << endl;
+                        cout << endl;
+                    }
+                } else {
+                    cout << "Key not found." << endl;
+                    cout << endl;
+                }
+                break;
+            }
         }
     } while (menuChoice != 6);
 
