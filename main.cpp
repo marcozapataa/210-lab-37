@@ -101,6 +101,23 @@ int main() {
                 }
                 break;
             }
+            case 4: {
+                int removeKey;
+                cout << "Enter key to remove: ";
+                cin >> removeKey;
+
+                auto it = hash_table.find(removeKey);
+
+                if (it != hash_table.end()) {
+                    hash_table.erase(it);
+                    cout << "Key successfully removed." << endl;
+                    cout << endl;
+                } else {
+                    cout << "Key not found." << endl;
+                    cout << endl;
+                }
+                break;
+            }
         }
     } while (menuChoice != 6);
 
