@@ -26,21 +26,41 @@ int main() {
     }
     inputFile.close();
 
-    int count = 0;
+    int menuChoice;
 
-    for (const auto& entry : hash_table) {
-        cout << entry.first << ": ";
+    do {
+        cout << "===== HASH TABLE MENU =====\n";
+        cout << "\n";
+        cout << "1. Print first 100 entries.\n";
+        cout << "2. Search for a key.\n";
+        cout << "3. Add a key.\n";
+        cout << "4. Remove a key.\n";
+        cout << "5. Modify a key.\n";
+        cout << "6. Exit.\n";
+        cout << "  > ";
+        cin >> menuChoice;
 
-        for (const auto& code : entry.second) {
-            cout << code << " ";
+        switch (menuChoice) {
+            case 1: {
+                int count = 0;
+
+                for (const auto& entry : hash_table) {
+                    cout << entry.first << ": ";
+
+                    for (const auto& code : entry.second) {
+                        cout << code << " ";
+                    }
+                    cout << endl;
+                    count++;
+
+                    if (count == 100) {
+                        break;
+                    }
+                }
+                break;
+            }
         }
-        cout << endl;
-        count++;
-
-        if (count == 100) {
-            break;
-        }
-    }
+    } while (menuChoice != 6);
 
     return 0;
 }
