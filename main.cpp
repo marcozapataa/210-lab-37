@@ -9,9 +9,10 @@ using namespace std;
 int gen_hash_index(string choice);
 
 int main() {
-    
+    // create map to store hash keys and associated strings
     map<int, list<string> > hash_table;
 
+    // open data.txt and verify the file is opened successfully
     ifstream inputFile("data.txt");
     if (!inputFile.is_open()) {
         cout << "File didn't open." << endl;
@@ -20,14 +21,16 @@ int main() {
 
     string choice;
 
+    // read each string, calculate hash index, insert it into the map
     while (inputFile >> choice) {
         int hashIndex = gen_hash_index(choice);
         hash_table[hashIndex].push_back(choice);
     }
     inputFile.close();
 
-    int menuChoice;
+    int menuChoice = 0;
 
+    // display the interactive menu until user decides to exit
     do {
         cout << "===== HASH TABLE MENU =====\n";
         cout << "\n";
@@ -136,7 +139,8 @@ int main() {
                     if (newIt != hash_table.end()) {
                         cout << "Key already exists." << endl;
                         cout << endl;
-                    }else {
+                    } else {
+                        // copy associated strings before removing old key
                         hash_table[newKey] = it->second;
                         hash_table.erase(it);
                         cout << "Key successfully modified." << endl;
@@ -148,6 +152,13 @@ int main() {
                 }
                 break;
             }
+            case 6: {
+                cout << "Exiting Program... Good-bye." << endl;
+                break;
+            }
+            default:
+                cout << "Invalid selection. Try again." << endl;
+                break;
         }
     } while (menuChoice != 6);
 
